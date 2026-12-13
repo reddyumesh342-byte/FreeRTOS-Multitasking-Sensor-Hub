@@ -1,0 +1,51 @@
+# Week 1 Timing Log
+
+Source: Serial Monitor output supplied during the project conversation.
+Board/simulator: ESP32 in Wokwi
+Sensor: MPU6050
+Serial baud rate: 115200
+
+## Configured task periods
+
+| Task | Configured period |
+|---|---:|
+| Sensor Task | 500 ms |
+| LED Heartbeat Task | 250 ms |
+| Serial Reporting Task | 1000 ms |
+
+## Observed timing measurements
+
+| Task | Target interval | Observed interval |
+|---|---:|---:|
+| Sensor Task | 500,000 us | 500,000 us |
+| LED Task | 250,000 us | 250,047 us |
+| Serial Task | 1,000,000 us | 999,395 us (first measured report), then 1,000,000 us |
+
+## Observed execution times
+
+| Task | Observed execution time |
+|---|---:|
+| Sensor Task | 3,938 us |
+| LED Task | 16 us |
+| Serial Task | 27,724–28,415 us |
+
+These values are observations from the uploaded Serial Monitor log, not guaranteed constants. Execution time can vary with simulator load, serial output and scheduling.
+
+## Sensor observations
+
+- MPU6050 initialization succeeded.
+- Reported temperature: 24.00 C.
+- Acceleration X: 0.00 m/s^2.
+- Acceleration Y: 0.00 m/s^2.
+- Acceleration Z: 9.81 m/s^2.
+- Sample counter increased by two between successive one-second reports, consistent with a 500 ms sampling interval.
+
+The first report showed zeros because it was printed before the sensor task had completed its first sample. This is an expected startup condition.
+
+## Measurement definitions
+
+- Task interval: time between the start of two consecutive executions of the same task, measured with micros().
+- Execution time: time from the beginning to the end of the measured task code section, measured with micros().
+- Configured period: intended scheduling interval passed to vTaskDelayUntil().
+
+Note: the Serial Task execution-time value is printed from the preceding report cycle because the current report's execution time is only known after its printing finishes.
