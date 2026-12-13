@@ -1,0 +1,26 @@
+Week 2 validation log
+=====================
+
+Based on the Serial Monitor output supplied by the project owner.
+
+MPU6050:
+- Initialization: successful
+- Temperature observed: 24.00 C
+- Acceleration X: 0.00 m/s^2
+- Acceleration Y: 0.00 m/s^2
+- Acceleration Z: 9.81 m/s^2
+
+FreeRTOS objects:
+- Sensor queue: created
+- Button queue: created
+- Serial mutex: created
+- Sensor Task: created
+- Serial Task: created
+- Control Task: created
+
+Interrupt test:
+- First recorded button event: LED STATUS: ON
+- Second recorded button event: LED STATUS: OFF
+
+Sensor sample count increased continuously in the supplied log.
+No measured timing benchmark or latency analysis is claimed in this Week 2 log.
